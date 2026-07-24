@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+/*
+  ─────────────────────────────────────────────
+  PEACH OS — design tokens
+  Edit the hex values below to reskin the whole app.
+  ─────────────────────────────────────────────
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void: #0e0b12;        /* background — near-black */
+  --plum-deep: #21152d;   /* card / panel background */
+  --plum: #40244f;        /* main accent */
+  --peach: #ffd1c7;       /* secondary accent */
+  --cream: #f5ebdd;       /* body text */
+  --gold: #c9a96e;        /* highlight / borders */
+  --sage: #a9bfa8;        /* success states */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: var(--void);
+  --color-plum-deep: var(--plum-deep);
+  --color-plum: var(--plum);
+  --color-peach: var(--peach);
+  --color-cream: var(--cream);
+  --color-gold: var(--gold);
+  --color-sage: var(--sage);
+  --font-serif: var(--font-heading);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  scrollbar-color: var(--plum) var(--void);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--void);
+  color: var(--cream);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--void);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--plum);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-card {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--plum-deep) 92%, transparent),
+    color-mix(in srgb, var(--plum) 55%, transparent)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
 }

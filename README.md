@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍑 Peach OS: Luca's Instruction Manual
 
-## Getting Started
+A playful, romantic, and interactive web experience designed as Peach's unofficial instruction manual for Luca. It combines an operating-system-style interface with relationship guidance, date ideas, communication scenarios, achievements, and hidden surprises.
 
-First, run the development server:
+## Features
+
+- Animated Peach OS welcome screen
+- Interactive dashboard
+- Heart Settings
+- Flower Protocol
+- Date Planner
+- Peach's Favorites
+- Communication Simulator
+- Emergency Troubleshooting
+- Weekly Quests
+- Achievement System
+- Hidden Easter Eggs
+- Final Mission Unlock
+- Local progress saving
+- Responsive design
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide Icons
+- Local Storage
+
+## Installation
 
 ```bash
+git clone https://github.com/peachmccreadie/peachos.git
+cd peachos
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project can be deployed through [Vercel](https://vercel.com) by importing the repository:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+peachmccreadie/peachos
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Vercel will detect the Next.js framework automatically — no additional configuration or environment variables are required.
 
-## Deploy on Vercel
+**Live site:** _coming soon_
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  layout.tsx        Root layout — fonts, metadata
+  page.tsx           Renders <PeachOSApp />
+  globals.css        Design tokens (colors), global styles
+
+components/
+  PeachOSApp.tsx      Top-level shell: welcome → dashboard → module panel flow
+  WelcomeScreen.tsx    Boot sequence + "Enter Peach OS" button
+  Dashboard.tsx        OS-style grid of module cards, progress bar, footer easter eggs
+  Panel.tsx            Modal shell used to open every module
+  modules/             The 8 dashboard modules + the Final Unlock finale
+
+lib/
+  content.ts          All copy — flower messages, favorites, dialogue, quests, achievements
+  useProgress.tsx      React context + localStorage-backed progress store
+  types.ts             Shared TypeScript types
+```
+
+Editing the copy only requires touching `lib/content.ts`. Editing the color theme
+only requires touching the CSS custom properties at the top of `app/globals.css`.
+
+## Privacy
+
+Peach OS does not use a backend, a database, or any third-party analytics. All
+progress — explored modules, unlocked achievements, quest completion, and
+easter eggs found — is stored entirely in the visitor's own browser via
+`localStorage`. Nothing is ever sent to a server. Clearing the browser's site
+data (or using the in-app "Reset progress" link) erases it completely.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
